@@ -1,0 +1,70 @@
+/*
+ * Runs a checker of proofs once, in a Web Worker: checkers/<name>.js and
+ * <name>.wasm, built by scripts/build-checkers.sh.
+ *
+ * The page sends one message:
+ *
+ *   { name: 'ethos',
+ *     module: WebAssembly.Module,                  // checkers/ethos.wasm, compiled by the page
+ *     files: { '/proof.eo': '(include ...) ...' },
+ *     args: ['--require-proof-of-false', '/proof.eo'] }
+ *
+ * and receives, in order:
+ *
+ *   { type: 'line', text: 'correct' }              // a line of output
+ *   { type: 'done', exitCode: 0 }                  // the checker has ended
+ *
+ * A checker that aborts (Ethos does, on an error) ends with exit code 134.
+ * Stopping a checker is terminating the worker.
+ */
+self.onmessage = function (event) {
+  var job = event.data;
+  var exitCode = null;
+  function line(text) {
+    self.postMessage({ type: 'line', text: text });
+  }
+  function done(code) {
+    self.postMessage({ type: 'done', exitCode: code });
+  }
+
+  importScripts('checkers/' + job.name + '.js');
+  createChecker({
+    noInitialRun: true,
+    print: line,
+    printErr: line,
+    onExit: function (code) {
+      exitCode = code;
+    },
+    instantiateWasm: function (imports, success) {
+      WebAssembly.instantiate(job.module, imports).then(function (instance) {
+        success(instance, job.module);
+      });
+      return {};
+    },
+  }).then(
+    function (checker) {
+      for (var path in job.files) {
+        checker.FS.writeFile(path, job.files[path]);
+      }
+      try {
+        var code = checker.callMain(job.args);
+        done(exitCode !== null ? exitCode : code);
+      } catch (error) {
+        if (error && error.name === 'ExitStatus') {
+          done(error.status);
+        } else {
+          // An abort has printed "Aborted()" already.
+          var message = String(error && error.message ? error.message : error);
+          if (!/^Aborted/.test(message)) {
+            line(message);
+          }
+          done(134);
+        }
+      }
+    },
+    function (error) {
+      line(String(error && error.message ? error.message : error));
+      done(134);
+    },
+  );
+};
