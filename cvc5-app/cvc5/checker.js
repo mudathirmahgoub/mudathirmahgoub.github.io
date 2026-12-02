@@ -58,6 +58,11 @@ self.onmessage = function (event) {
           if (!/^Aborted/.test(message)) {
             line(message);
           }
+          // The stack of a browser is smaller than that of a program (about 1 MB), and a page
+          // cannot make it bigger. "too much recursion" is the message of Firefox.
+          if (/Maximum call stack size exceeded|too much recursion/.test(message)) {
+            line('The proof is too deep to check in your browser: check it on the server.');
+          }
           done(134);
         }
       }
