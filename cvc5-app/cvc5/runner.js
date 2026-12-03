@@ -1,10 +1,12 @@
 /*
- * Runs cvc5 once, in a Web Worker, with cvc5.js and cvc5.wasm of a cvc5
- * release (cvc5-Wasm-gpl.zip; see scripts/fetch-wasm.sh).
+ * Runs cvc5 once, in a Web Worker, with cvc5.js and cvc5.wasm of a build of
+ * cvc5: a release (cvc5-Wasm-gpl.zip; see scripts/fetch-wasm.sh) by default.
+ * The two files must come from the same build.
  *
  * The page sends one message:
  *
  *   { module: WebAssembly.Module,      // cvc5.wasm, compiled by the page
+ *     glue: 'https://you.github.io/app/cvc5/cvc5.js',
  *     file: 'input.smt2',              // or 'input.sy'
  *     code: '(set-logic QF_LIA) ...',
  *     args: ['--produce-models'] }
@@ -58,5 +60,5 @@ self.onmessage = function (event) {
   // of a page, since the input is a file and the output goes to print.
   self.window = self;
   delete self.WorkerGlobalScope;
-  importScripts('cvc5.js');
+  importScripts(job.glue);
 };
