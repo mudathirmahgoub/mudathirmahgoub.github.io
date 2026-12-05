@@ -1,6 +1,7 @@
 /*
  * Runs cvc5 once, in a Web Worker, with cvc5.js and cvc5.wasm of a build of
- * cvc5: a release (cvc5-Wasm-gpl.zip; see scripts/fetch-wasm.sh) by default.
+ * cvc5: the one of scripts/build-wasm.sh by default, configured as cvc5-Wasm-gpl.zip
+ * of a release of cvc5.
  * The two files must come from the same build.
  *
  * The page sends one message:
@@ -49,9 +50,15 @@ self.onmessage = function (event) {
     // Instantiating the module compiled by the page takes milliseconds;
     // compiling cvc5.wasm takes seconds.
     instantiateWasm: function (imports, success) {
-      WebAssembly.instantiate(job.module, imports).then(function (instance) {
-        success(instance, job.module);
-      });
+      WebAssembly.instantiate(job.module, imports).then(
+        function (instance) {
+          success(instance, job.module);
+        },
+        // e.g. a LinkError: cvc5.js and cvc5.wasm of different builds
+        function (error) {
+          self.Module.onAbort(String(error));
+        },
+      );
       return {};
     },
   };

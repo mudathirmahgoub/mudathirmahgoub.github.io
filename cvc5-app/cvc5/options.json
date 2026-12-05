@@ -71,6 +71,46 @@
   "module": "Arithmetic Theory",
   "type": "bool"
  },
+ "arith-liastar-assume-nonnegative": {
+  "category": "expert",
+  "prefix": "--",
+  "alternate": true,
+  "description": "assume every star-contains summand vector is nonnegative",
+  "defaultValue": "false",
+  "allowedValues": null,
+  "module": "Arithmetic Theory",
+  "type": "bool"
+ },
+ "arith-liastar-model-value": {
+  "category": "expert",
+  "prefix": "--",
+  "alternate": true,
+  "description": "check whether the current model satisfies int.star-contains before solving",
+  "defaultValue": "true",
+  "allowedValues": null,
+  "module": "Arithmetic Theory",
+  "type": "bool"
+ },
+ "arith-liastar-subsolver": {
+  "category": "expert",
+  "prefix": "--",
+  "alternate": true,
+  "description": "remove unsat conjunctions from DNF representation",
+  "defaultValue": "true",
+  "allowedValues": null,
+  "module": "Arithmetic Theory",
+  "type": "bool"
+ },
+ "arith-liastar-subsolver-normaliz-as-subsolver": {
+  "category": "expert",
+  "prefix": "--",
+  "alternate": true,
+  "description": "whether to use Normaliz or cvc5 as a subsolver when arithLiaStarSubSolver is enabled",
+  "defaultValue": "false",
+  "allowedValues": null,
+  "module": "Arithmetic Theory",
+  "type": "bool"
+ },
  "arith-prop": {
   "category": "expert",
   "prefix": "--",
@@ -284,6 +324,9 @@
     "name": "all",
     "help": "Force all booleans to be bit-vectors of width one except at the top level. Most aggressive mode."
    }
+  ],
+  "noSupport": [
+   "proofs"
   ]
  },
  "bv-abstraction": {
@@ -392,7 +435,7 @@
   "category": "expert",
   "prefix": "--",
   "alternate": true,
-  "description": "enable additional rewrites over zero/sign extend over equalities with constants (useful on BV/2017-Preiner-scholl-smt08)",
+  "description": "enable additional rewrites over sign extend over equalities with constants (useful on BV/2017-Preiner-scholl-smt08)",
   "defaultValue": "false",
   "allowedValues": null,
   "module": "Bitvector Theory",
@@ -450,7 +493,10 @@
   "defaultValue": "false",
   "allowedValues": null,
   "module": "Bitvector Theory",
-  "type": "bool"
+  "type": "bool",
+  "noSupport": [
+   "proofs"
+  ]
  },
  "bv-to-int-use-pow2": {
   "category": "expert",
@@ -1105,6 +1151,9 @@
     "name": "stoponly",
     "help": "Use the justification heuristic only to stop early, not for decisions."
    }
+  ],
+  "aliases": [
+   "decision-mode"
   ]
  },
  "deep-restart": {
@@ -1871,6 +1920,7 @@
    "HO_NIA",
    "HO_QF_AUFBVLIA",
    "HO_QF_UFLIA",
+   "HO_QF_UFNIA",
    "HO_UF",
    "HO_UFIDL",
    "HO_UFLIA",
@@ -1911,6 +1961,7 @@
    "QF_BVSLIA",
    "QF_BVSLIRA",
    "QF_DT",
+   "QF_DTFS",
    "QF_DTLIA",
    "QF_FF",
    "QF_FFDT",
@@ -1919,6 +1970,7 @@
    "QF_FPNRA",
    "QF_IDL",
    "QF_LIA",
+   "QF_LIAFS",
    "QF_LIRA",
    "QF_LIRAFS",
    "QF_LRA",
@@ -1942,6 +1994,7 @@
    "QF_UFDTFS",
    "QF_UFDTLIA",
    "QF_UFFF",
+   "QF_UFFP",
    "QF_UFIDL",
    "QF_UFLIA",
    "QF_UFLIAFS",
@@ -1973,6 +2026,7 @@
    "UFLRA",
    "UFNIA",
    "UFNIRA",
+   "UFNIRAT",
    "UFNRA",
    "UFNRAT"
   ]
@@ -2254,7 +2308,8 @@
    "full-delay",
    "full-last-call",
    "full-delay-last-call",
-   "last-call"
+   "last-call",
+   "last-call-delay"
   ],
   "module": "Quantifiers",
   "type": "mode",
@@ -2278,6 +2333,10 @@
    {
     "name": "last-call",
     "help": "Run instantiation at last call effort, after theory combination and and theories report sat."
+   },
+   {
+    "name": "last-call-delay",
+    "help": "Run instantiation at last call effort, after theory combination and theories report sat, after all other theories have finished."
    }
   ]
  },
@@ -2475,6 +2534,9 @@
     "name": "sygus2",
     "help": "SyGuS 2.1."
    }
+  ],
+  "aliases": [
+   "input-language"
   ]
  },
  "learned-rewrite": {
@@ -3224,7 +3286,7 @@
   "prefix": "--",
   "alternate": true,
   "description": "preemptively add monomial zero-sign lemmas (v = 0 => a = 0 for each factor v of monomial a) before model-based refinement",
-  "defaultValue": "false",
+  "defaultValue": "true",
   "allowedValues": null,
   "module": "Arithmetic Theory",
   "type": "bool"
@@ -3567,6 +3629,9 @@
     "name": "ast",
     "help": "The internal representation of cvc5."
    }
+  ],
+  "aliases": [
+   "output-language"
   ]
  },
  "output-print-defs": {
@@ -3658,6 +3723,9 @@
     "name": "full",
     "help": "create partitions at full checks"
    }
+  ],
+  "aliases": [
+   "check"
   ]
  },
  "partition-conflict-size": {
@@ -3723,6 +3791,9 @@
     "name": "lemma-cube",
     "help": "Creates mutually exclusive cubes from the lemmas sent to the SAT solver."
    }
+  ],
+  "aliases": [
+   "partition"
   ]
  },
  "partition-time-interval": {
@@ -3857,6 +3928,9 @@
     "name": "agg",
     "help": "Apply Skolemization eagerly and aggressively during preprocessing."
    }
+  ],
+  "noSupport": [
+   "proofs"
   ]
  },
  "pre-skolem-quant-nested": {
@@ -4041,7 +4115,10 @@
   "defaultValue": "true",
   "allowedValues": null,
   "module": "SMT Layer",
-  "type": "bool"
+  "type": "bool",
+  "aliases": [
+   "interactive-mode"
+  ]
  },
  "produce-assignments": {
   "category": "regular",
@@ -4163,6 +4240,16 @@
   "module": "Proof",
   "type": "bool"
  },
+ "proof-annotate-theory-lemmas": {
+  "category": "expert",
+  "prefix": "--",
+  "alternate": true,
+  "description": "Wrap asserted theory lemma proofs in ANNOTATE steps",
+  "defaultValue": "false",
+  "allowedValues": null,
+  "module": "Proof",
+  "type": "bool"
+ },
  "proof-chain-m-res": {
   "category": "regular",
   "prefix": "--",
@@ -4211,6 +4298,16 @@
   "prefix": "--",
   "alternate": true,
   "description": "Dagify terms in proofs using global definitions",
+  "defaultValue": "true",
+  "allowedValues": null,
+  "module": "Proof",
+  "type": "bool"
+ },
+ "proof-define-fun-quant": {
+  "category": "expert",
+  "prefix": "--",
+  "alternate": true,
+  "description": "In proofs for logics that are not higher-order, justify function definitions (define-fun) by the quantified formula forall x. (f x) = t, whose instances justify expanding applications of f",
   "defaultValue": "true",
   "allowedValues": null,
   "module": "Proof",
@@ -4590,7 +4687,10 @@
   "module": "SAT Layer",
   "type": "float",
   "min": 0.0,
-  "max": 1.0
+  "max": 1.0,
+  "aliases": [
+   "random-frequency"
+  ]
  },
  "random-partitioning": {
   "category": "expert",
@@ -4842,7 +4942,10 @@
   "allowedValues": null,
   "module": "Base",
   "type": "int",
-  "min": 0
+  "min": 0,
+  "aliases": [
+   "reproducible-resource-limit"
+  ]
  },
  "rr-turns": {
   "category": "expert",
@@ -4959,6 +5062,10 @@
    "ARITH_NL_COVERING_EXCLUDED_INTERVAL",
    "ARITH_NL_ICP_CONFLICT",
    "ARITH_NL_ICP_PROPAGATION",
+   "ARITH_LIA_STAR_EXISTS",
+   "ARITH_LIA_STAR_NOT_EXISTS",
+   "ARITH_LIA_STAR_NONNEGATIVE",
+   "ARITH_LIA_STAR_SPLIT",
    "FF_LEMMA",
    "ARRAYS_EXT",
    "ARRAYS_READ_OVER_WRITE",
@@ -4992,7 +5099,7 @@
    "TABLES_PRODUCT_UP",
    "TABLES_PRODUCT_DOWN",
    "TABLES_JOIN_DOWN",
-   "TABLES_GROUP_NOT_EMPTY",
+   "TABLES_GROUP_EMPTY",
    "TABLES_GROUP_UP1",
    "TABLES_GROUP_UP2",
    "TABLES_GROUP_DOWN",
@@ -5170,7 +5277,7 @@
    "SETS_RELS_TRANSPOSE_EQ",
    "SETS_RELS_TRANSPOSE_REV",
    "SETS_RELS_TUPLE_REDUCTION",
-   "SETS_RELS_GROUP_NOT_EMPTY",
+   "SETS_RELS_GROUP_EMPTY",
    "SETS_RELS_GROUP_UP1",
    "SETS_RELS_GROUP_UP2",
    "SETS_RELS_GROUP_DOWN",
@@ -5280,6 +5387,7 @@
    "HO_LAMBDA_UNIV_EQ",
    "HO_LAMBDA_APP_REDUCE",
    "UF_HO_LAMBDA_LAZY_LIFT",
+   "UF_ARITH_BV_CONV_RANGE",
    "UF_ARITH_BV_CONV_REDUCTION",
    "UF_ARITH_BV_CONV_VALUE_REFINE",
    "PARTITION_GENERATOR_PARTITION",
@@ -5377,7 +5485,10 @@
   "allowedValues": null,
   "module": "Driver",
   "type": "int",
-  "min": 0
+  "min": 0,
+  "aliases": [
+   "random-seed"
+  ]
  },
  "semantic-checks": {
   "category": "expert",
@@ -5529,6 +5640,9 @@
     "name": "batch",
     "help": "Save up all ASSERTions; run nonclausal simplification and clausal (MiniSat) propagation for all of them only after reaching a querying command (CHECKSAT or QUERY or predicate SUBTYPE declaration)."
    }
+  ],
+  "aliases": [
+   "simplification-mode"
   ]
  },
  "simplification-bcp": {
@@ -5695,16 +5809,16 @@
   "type": "bool"
  },
  "strings-alpha-card": {
-  "category": "expert",
+  "category": "common",
   "prefix": "--",
   "alternate": false,
-  "description": "the assumed cardinality of the alphabet of characters for strings, which is a prefix of the interval of unicode code points in the SMT-LIB standard",
+  "description": "the assumed cardinality of the alphabet of characters for strings, which is a prefix of the interval of unicode code points. The default is the alphabet in the SMT-LIB standard (196608). If larger than the default, escape sequences in string literals may denote code points up to N-1 (at most 0x10FFFF)",
   "defaultValue": "196608",
   "allowedValues": null,
   "module": "Strings Theory",
   "type": "int",
   "min": 0,
-  "max": 196608
+  "max": 1114112
  },
  "strings-check-entail-len": {
   "category": "regular",
@@ -7287,7 +7401,7 @@
   "category": "regular",
   "prefix": "--",
   "alternate": true,
-  "description": "do lambda lifting lazily",
+  "description": "do lambda lifting lazily: only lift lambdas that may induce circular dependencies in model construction, and only when they occur as arguments of functions or are equated to other functions",
   "defaultValue": "true",
   "allowedValues": null,
   "module": "Uninterpreted Functions Theory",

@@ -36,9 +36,15 @@ self.onmessage = function (event) {
       exitCode = code;
     },
     instantiateWasm: function (imports, success) {
-      WebAssembly.instantiate(job.module, imports).then(function (instance) {
-        success(instance, job.module);
-      });
+      WebAssembly.instantiate(job.module, imports).then(
+        function (instance) {
+          success(instance, job.module);
+        },
+        function (error) {
+          line(String(error)); // e.g. "LinkError: ..."
+          done(134);
+        },
+      );
       return {};
     },
   }).then(
