@@ -1,1 +1,1 @@
-{"version": "1.4.3.dev+main@2747bdb-modified", "commit": "2747bdb2be1195a6d45199884d8dfe140c1e6311", "features": "--gpl --cocoa --normaliz --tracing", "bytes": 45496591}
+{"version": "1.4.3.dev+main@2747bdb-modified", "commit": "2747bdb2be1195a6d45199884d8dfe140c1e6311", "features": "--gpl --cocoa --normaliz --tracing", "patch": "e6ff9af9819c", "bytes": 46811155}
