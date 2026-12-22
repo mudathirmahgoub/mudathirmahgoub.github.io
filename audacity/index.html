@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-beasties-container>
+  <head>
+    <meta charset="utf-8">
+    <title>Audacity Web</title>
+    <base href="./">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Edit audio in your browser with Audacity's DSP in WebAssembly. Files stay on your device.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script>
+      // Apply the saved theme before the first paint.
+      (function () {
+        var theme = null;
+        try {
+          theme = JSON.parse(localStorage.getItem('audacity-web.theme'));
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme =
+            window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  <style>:root{color-scheme:light;--font-ui:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-mono:ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;--control-height:32px;--radius:6px;--surface-0:#ffffff;--surface-1:#f6f7f9;--surface-2:#eceef2;--surface-3:#dfe3e8;--surface-raised:#ffffff;--border:#dde1e6;--border-strong:#c3c9d1;--shadow:0 8px 28px rgba(27, 31, 36, .16);--text:#1b1f24;--text-muted:#57606a;--text-faint:#8b949e;--brand:#e5223f;--accent:#3156c9;--accent-hover:#2846a6;--accent-fg:#ffffff;--accent-soft:rgba(49, 86, 201, .1);--primary:#3156c9;--primary-hover:#2846a6;--primary-fg:#ffffff;--record:#d7263d;--passed:#2a8a3e;--failed:#cf222e;--unknown:#9a6700;--running:#bc4c00;--lane-bg:#ffffff;--lane-selected:#dfe7ff;--lane-line:#c9cfd8;--wave:#3b5bdb;--wave-rms:#7c95f0;--playhead:#e5223f}@media(pointer:coarse){:root{--control-height:40px}}*,*:before,*:after{box-sizing:border-box}html,body{height:100%;margin:0}body{overflow:hidden;background:var(--surface-1);color:var(--text);font-family:var(--font-ui);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}</style><link rel="stylesheet" href="styles-HYFQJL4N.css" media="print" data-beasties-media="all"><noscript><link rel="stylesheet" href="styles-HYFQJL4N.css"></noscript></head>
+  <body>
+    <app-root></app-root>
+    <noscript>Audacity Web needs JavaScript to run.</noscript>
+  <script src="main-6TIPVWO5.js" type="module"></script><script>document.querySelectorAll('link[data-beasties-media]').forEach(function(l){l.media=l.getAttribute('data-beasties-media');l.removeAttribute('data-beasties-media')})</script></body>
+</html>
